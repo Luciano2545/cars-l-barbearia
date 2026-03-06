@@ -1,0 +1,36 @@
+<h1>Painel Carl's Barbearia</h1>
+
+<button onclick="mostrar()">Ver agenda</button>
+
+<div id="agenda"></div>
+
+<script>
+
+function mostrar(){
+
+let lista = JSON.parse(localStorage.getItem("agenda")) || []
+
+let html = ""
+
+lista.forEach(item=>{
+
+html += `
+<p>
+${item.data} - ${item.hora}
+<br>
+${item.nome}
+<br>
+${item.servico}
+<br>
+Barbeiro: ${item.barbeiro}
+</p>
+<hr>
+`
+
+})
+
+document.getElementById("agenda").innerHTML = html
+
+}
+
+</script>
